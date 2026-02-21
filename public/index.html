@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviel Dramabox - Free Drama Streaming</title>
+    <meta name="description" content="Free API and Web UI for streaming drama content from DramaBox source.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <div class="nav-container container">
+            <div class="logo">
+                <i class="fa-solid fa-play"></i> Enviel Dramabox
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search dramas...">
+                <button id="searchBtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="heroSection">
+           <div class="hero-content">
+               <h1>Stream the Best Short Dramas</h1>
+               <p>Thousands of episodes across multiple languages, absolutely free.</p>
+           </div>
+        </section>
+
+        <!-- Search Results Section (Hidden by default) -->
+        <section id="searchResultsSection" class="section container hidden">
+            <h2 class="section-title">Search Results</h2>
+            <div class="grid" id="searchResultsGrid"></div>
+        </section>
+
+        <section class="section container" id="featuredSection">
+            <h2 class="section-title">Featured <span class="accent">Dramas</span></h2>
+            <div class="grid" id="featuredGrid">
+                <!-- Data populated here -->
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+
+        <section class="section container">
+            <h2 class="section-title">Latest <span class="accent">Updates</span></h2>
+            <div class="grid" id="latestGrid">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+
+        <section class="section container">
+            <h2 class="section-title">Indonesian <span class="accent">Dubbed</span></h2>
+            <div class="grid" id="indoGrid">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+        
+        <section class="section container">
+            <h2 class="section-title">Top <span class="accent">Ranked</span></h2>
+            <div class="grid" id="rankGrid">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Drama Detail -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div id="modalBody" class="modal-body">
+                <!-- Content goes here -->
+            </div>
+            <div class="episodes-container">
+                <h3 class="episodes-title">Episodes</h3>
+                <div id="episodesList" class="episodes-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="videoModal" class="modal video-modal">
+        <div class="modal-content glass video-modal-content">
+            <div class="video-header">
+                <h3 id="videoTitle">Episode</h3>
+                <span class="close-btn" id="closeVideoModal">&times;</span>
+            </div>
+            <div class="video-container">
+                <video id="videoPlayer" controls></video>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 Envielxyz. Built with ❤️ and Vanilla JS.</p>
+            <p style="margin-top: 10px; font-size: 0.9em;"><a href="/api-info" style="color: var(--accent-1); text-decoration: none;">API Documentation</a></p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

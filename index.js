@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const NodeCache = require('node-cache');
+const path = require('path');
 
 const { 
     getDramaList, 
@@ -22,6 +23,7 @@ const cache = new NodeCache({ stdTTL: 300 });
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 const sendResponse = (res, result) => {
     if (result.status === 'success') {
@@ -255,7 +257,7 @@ app.get('/enviel/drama/detail/:bookId', async (req, res) => {
     }
 });
 
-app.get('/', (req, res) => {
+app.get('/api-info', (req, res) => {
     res.json({ 
         status: true, 
         message: 'Enviel Dramabox API is Running',

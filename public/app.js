@@ -1,4 +1,4 @@
-const API_BASE = '/enviel/drama';
+const API_BASE = '/dracin/drama';
 
 // DOM Elements
 const grids = {

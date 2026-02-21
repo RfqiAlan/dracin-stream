@@ -42,7 +42,7 @@ const DIFAIS = [
 const randomHex = (len) => crypto.randomBytes(len / 2).toString('hex');
 const generateUUID = () => crypto.randomUUID();
 const randomNumber = (len) => {
-    let res = ''; for(let i=0; i<len; i++) res += Math.floor(Math.random()*10); return res;
+    let res = ''; for (let i = 0; i < len; i++) res += Math.floor(Math.random() * 10); return res;
 };
 
 function getSignature(ts, bodyStr, devId, andId, token) {
@@ -62,7 +62,7 @@ async function getNewToken() {
     const dev = DIFAIS[Math.floor(Math.random() * DIFAIS.length)];
 
     const bsBody = JSON.stringify({ distinctId: randomHex(16) });
-    const bsSn = getSignature(timestamp, bsBody, deviceId, androidId, ""); 
+    const bsSn = getSignature(timestamp, bsBody, deviceId, androidId, "");
 
     try {
         const res = await axios.post(
@@ -71,26 +71,26 @@ async function getNewToken() {
             {
                 params: { timestamp },
                 headers: {
-                    "host": "sapi.dramaboxdb.com", 
+                    "host": "sapi.dramaboxdb.com",
                     "package-name": "com.storymatrix.drama",
-                    "version": "502", 
-                    "vn": "5.0.2", 
-                    "p": "52", 
+                    "version": "502",
+                    "vn": "5.0.2",
+                    "p": "52",
                     "cid": "XDASEO1000000",
-                    "apn": "2", 
-                    "mcc": "510", 
-                    "locale": "in_ID", 
+                    "apn": "2",
+                    "mcc": "510",
+                    "locale": "in_ID",
                     "language": "in",
-                    "device-id": deviceId, 
-                    "android-id": androidId, 
+                    "device-id": deviceId,
+                    "android-id": androidId,
                     "nchid": "DRA1000042",
-                    "instanceid": instanceId, 
-                    "tn": "", 
-                    "sn": bsSn, 
-                    "md": dev.m, 
-                    "brand": dev.b, 
+                    "instanceid": instanceId,
+                    "tn": "",
+                    "sn": bsSn,
+                    "md": dev.m,
+                    "brand": dev.b,
                     "build": dev.u,
-                    "content-type": "application/json; charset=UTF-8", 
+                    "content-type": "application/json; charset=UTF-8",
                     "user-agent": "okhttp/4.10.0"
                 },
                 httpsAgent: agent
@@ -117,7 +117,7 @@ async function getNewToken() {
         }
     } catch (e) {
         console.error("[TOKEN GEN ERROR]", e.message);
-        if(e.response) {
+        if (e.response) {
             console.error(" - Status:", e.response.status);
             console.error(" - Data:", JSON.stringify(e.response.data));
         }

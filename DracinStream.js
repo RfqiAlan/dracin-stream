@@ -1,9 +1,9 @@
 const axios = require('axios');
 const fs = require('fs');
 const crypto = require('crypto');
-const { getNewToken, getSignature, agent } = require('./EnvielToken');
+const { getNewToken, getSignature, agent } = require('./DracinToken');
 const API_BASE = 'https://sapi.dramaboxdb.com';
-const SESSION_FILE = 'envielDracin_session.json';
+const SESSION_FILE = 'dracinStream_session.json';
 
 let memorySession = null;
 

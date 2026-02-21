@@ -1,4 +1,4 @@
-# Enviel Dramabox API
+# DracinStream API
 
 ![Free](https://img.shields.io/badge/100%25-FREE-brightgreen?style=for-the-badge)
 ![Not For Sale](https://img.shields.io/badge/NOT%20FOR%20SALE-red?style=for-the-badge)
@@ -18,14 +18,14 @@ npm start
 
 | Endpoint                            | Description                               |
 | ----------------------------------- | ----------------------------------------- |
-| `GET /enviel/drama/featured`        | Featured dramas                           |
-| `GET /enviel/drama/latest`          | Latest dramas                             |
-| `GET /enviel/drama/rank?type=1`     | Ranking list                              |
-| `GET /enviel/drama/channel/:id`     | By channel                                |
-| `GET /enviel/drama/indo`            | Indonesian dubbed                         |
-| `GET /enviel/drama/all`             | All dramas - paginated (use page & limit) |
-| `GET /enviel/drama/fetch-all`       | All dramas - (~865 INDO)                  |
-| `GET /enviel/drama/fetch-all-langs` | All dramas - multi-lang (~4530 unique)    |
+| `GET /dracin/drama/featured`        | Featured dramas                           |
+| `GET /dracin/drama/latest`          | Latest dramas                             |
+| `GET /dracin/drama/rank?type=1`     | Ranking list                              |
+| `GET /dracin/drama/channel/:id`     | By channel                                |
+| `GET /dracin/drama/indo`            | Indonesian dubbed                         |
+| `GET /dracin/drama/all`             | All dramas - paginated (use page & limit) |
+| `GET /dracin/drama/fetch-all`       | All dramas - (~865 INDO)                  |
+| `GET /dracin/drama/fetch-all-langs` | All dramas - multi-lang (~4530 unique)    |
 
 > **Note:** `/all` returns per-page results, use `page` & `limit` params. `/fetch-all` auto-loops all pages and returns complete data.
 
@@ -33,10 +33,10 @@ npm start
 
 | Endpoint                              | Description                  |
 | ------------------------------------- | ---------------------------- |
-| `GET /enviel/drama/search?q=keyword`  | Search dramas                |
-| `GET /enviel/drama/suggest?q=keyword` | Search suggestions           |
-| `GET /enviel/drama/episodes/:bookId`  | Episode list with video URLs |
-| `GET /enviel/drama/detail/:bookId`    | Full drama detail            |
+| `GET /dracin/drama/search?q=keyword`  | Search dramas                |
+| `GET /dracin/drama/suggest?q=keyword` | Search suggestions           |
+| `GET /dracin/drama/episodes/:bookId`  | Episode list with video URLs |
+| `GET /dracin/drama/detail/:bookId`    | Full drama detail            |
 
 ### Query Parameters
 
@@ -123,8 +123,8 @@ Total unique dramas: **~4500+**
 
 ```
 ├── index.js
-├── EnvielDracin.js
-├── EnvielToken.js
+├── DracinStream.js
+├── DracinToken.js
 └── package.json
 ```
 
